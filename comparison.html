@@ -1,6 +1,7 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Airloop · 117 tests</title>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Airloop v0.4.1 · 117 tests</title>
 <style>
+.release{display:inline-flex;align-items:center;white-space:nowrap;font:650 12px/1.4 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:0;color:#08695f;background:#e7f5f1;border:1px solid #bde0d7;border-radius:6px;padding:2px 6px}
 *{box-sizing:border-box}body{background:#f1f5f8;font:15px/1.5 system-ui,sans-serif;color:#17314b;margin:0;font-variant-numeric:tabular-nums}
 main{width:min(1020px,94vw);margin:26px auto}header,.bar,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{font-weight:750;font-size:17px}header strong{color:#007d6c}header span{margin-right:auto}h1,h2{letter-spacing:-.035em;line-height:1.2}h1{font-size:clamp(22px,3vw,32px);margin-bottom:6px}h2{font-size:19px;margin:0}
 p{color:#49647c;margin:6px 0 17px}.score{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
@@ -24,7 +25,7 @@ function render(){
  const dots=point.a.cool || point.b.cool ? '<span>'+l('● Cooling request starts','● Подача запроса холода')+'</span>' : ''
  const card=(label,old,next)=>'<article>'+label+'<b>'+old+' → <em>'+next+'</em></b></article>'
  const opts=(k,label,u)=>'<label>'+label+'<select id="'+k+'">'+[...new Set(points.map(r=>r[k]))].map(v=>'<option value="'+v+'" '+(point[k]===v?'selected':'')+'>'+v+u+'</option>').join('')+'</select></label>'
- $('main').innerHTML='<header><strong>Airloop</strong><span>Pixel 2511 · '+l('Simulation','Модель')+'</span><button id="ru" class="'+(ru?'active':'')+'">RU</button><button id="en" class="'+(!ru?'active':'')+'">EN</button></header><h1>'+l('Temperature control across 117 tests','Регулирование температуры в 117 тестах')+'</h1><p>'+l('Both control algorithms use the updated wet-coil model. Each test runs for 30 minutes in Auto. Results cover the final 10 minutes.','Исходный и текущий алгоритмы проверены на одной обновлённой модели охлаждения с осушением воздуха. Каждый тест длится 30 минут в режиме «Авто». Оценка за последние 10 минут.')+'</p><div class="score">'+
+ $('main').innerHTML='<header><strong>Airloop</strong><small class="release">v0.4.1</small><span>Pixel 2511 · '+l('Simulation','Модель')+'</span><button id="ru" class="'+(ru?'active':'')+'">RU</button><button id="en" class="'+(!ru?'active':'')+'">EN</button></header><h1>'+l('Temperature control across 117 tests','Регулирование температуры в 117 тестах')+'</h1><p>'+l('Both control algorithms use the updated wet-coil model. Each test runs for 30 minutes in Auto. Results cover the final 10 minutes.','Исходный и текущий алгоритмы проверены на одной обновлённой модели охлаждения с осушением воздуха. Каждый тест длится 30 минут в режиме «Авто». Оценка за последние 10 минут.')+'</p><div class="score">'+
  card(l('Time within ±2°C','Время в пределах ±2 °C'),num(a.inBandPct)+'%',num(b.inBandPct)+'%')+
  card(l('In range for all 10 min','В диапазоне все 10 мин'),a.allInBand+'/117',b.allInBand+'/117')+
  card(l('Unreported misses*','Без предупреждения*'),a.majorityOutsideNoWarning,b.majorityOutsideNoWarning)+'</div><section><h2>'+l('Compare supply temperature','Сравнение температуры притока')+'</h2><div class="bar">'+
